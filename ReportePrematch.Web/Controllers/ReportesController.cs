@@ -69,7 +69,7 @@ public sealed class ReportesController(
         var agente = HttpContext.Session.GetString("agente")      ?? "";
         var pais   = HttpContext.Session.GetString("pais")        ?? "";
         var role   = HttpContext.Session.GetString("tipoUsuario") ?? "";
-        logger.LogWarning("GetListAgentFilt → role=[{Role}] agente=[{Agente}] pais=[{Pais}]", role, agente, pais);
+        logger.LogInformation("GetListAgentFilt → role=[{Role}] agente=[{Agente}] pais=[{Pais}]", role, agente, pais);
         try
         {
             var lista = await reportes.GetListAgentFiltAsync(agente, pais, role);
