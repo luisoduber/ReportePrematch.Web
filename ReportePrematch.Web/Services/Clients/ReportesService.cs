@@ -1355,12 +1355,14 @@ ORDER BY 1,2,3 ASC";
                   $"&pais={Uri.EscapeDataString(pais ?? "")}" +
                   $"&role={Uri.EscapeDataString(role ?? "")}";
 
+        _logger.LogInformation("GetListAgentFilt → GET {Url}", url);
+
         var handler = new System.Net.Http.HttpClientHandler
         {
             ServerCertificateCustomValidationCallback =
                 System.Net.Http.HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
         };
-        using var http = new System.Net.Http.HttpClient(handler) { Timeout = TimeSpan.FromSeconds(30) };
+        using var http = new System.Net.Http.HttpClient(handler) { Timeout = TimeSpan.FromSeconds(60) };
         var response = await http.GetAsync(url);
         response.EnsureSuccessStatusCode();
         var opts = new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true };
